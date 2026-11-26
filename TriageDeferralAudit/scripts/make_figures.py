@@ -257,7 +257,7 @@ def fig2():
             print(f"  {m:17s} {lab:30s} " + "  ".join(f"tau={t}: {s:.3f}/{rl:.3f}" for t, s, rl in r))
             ax.plot([p[2] for p in r], [p[1] for p in r], ls=ls, c=c, marker=mk, ms=4.5, lw=1.4, label=lab)
         ax.plot(g0[2], g0[1], "o", ms=12, mfc="none", mec="#222222", mew=1.3, zorder=5)
-        ax.annotate("global threshold\n(tau = 0)", (g0[2], g0[1]), xytext=(12, 6),
+        ax.annotate("global threshold\n(τ = 0)", (g0[2], g0[1]), xytext=(12, 6),
                     textcoords="offset points", ha="left", fontsize=9)
         ax.set_xlabel("non-critical patients released")
         ax.text(.02, .97, m, transform=ax.transAxes, fontsize=10.5, fontweight="bold", va="top")
@@ -284,17 +284,17 @@ def fig_drift():
     std = np.array([d[(m, "standard")] for m in ms]); pac = np.array([d[(m, "pac")] for m in ms])
     for ax, j in ((a1, 0), (a2, 3)):
         ax.plot(x, std[:, j] * 100, "-o", c=BLUE, ms=5, label="standard conformal")
-        ax.plot(x, pac[:, j] * 100, "-s", c=RED, ms=5, label="PAC (delta = 0.1)")
+        ax.plot(x, pac[:, j] * 100, "-s", c=RED, ms=5, label="PAC (δ = 0.1)")
         ax.set_xticks(x); ax.set_xticklabels([str(m) for m in ms])
         ax.set_xlabel("recent critical cases used, m")
         ax.yaxis.grid(True); ax.set_axisbelow(True); ax.set_xlim(-.4, 3.4)
     a1.axhline(5, ls="--", c=DARK, lw=1)
-    a1.text(3.4, 5.08, "alpha = 5%", ha="right", va="bottom", fontsize=9, color=DARK)
+    a1.text(3.4, 5.08, "α = 5%", ha="right", va="bottom", fontsize=9, color=DARK)
     a1.axhline(d["static"][0] * 100, ls=":", c=GREY, lw=1.2)
     a1.text(-.35, d["static"][0] * 100 + .08, f"static 2014-16 calibration ({d['static'][0] * 100:.1f}%)",
             fontsize=9, color=DARK, va="bottom")
     for xi, v, p in zip(x, pac[:, 0] * 100, pac[:, 2]):
-        a1.annotate(f"P(miss>alpha)\n= {p:.2f}", (xi, v), xytext=(0, -9), textcoords="offset points",
+        a1.annotate(f"P(miss > α)\n= {p:.2f}", (xi, v), xytext=(0, -9), textcoords="offset points",
                     ha="center", va="top", fontsize=9, color=RED)
     a1.set_ylim(0, 7.4); a1.set_ylabel("critical patients released, mean (%)")
     a1.legend(frameon=False, loc="lower right")
@@ -326,7 +326,7 @@ def fig_stagewise():
         ax.hlines(float(a) * 100, xi - .42, xi + .42, colors=DARK, linestyles="--", lw=1, zorder=3)
         ax.text(xi - .42, float(a) * 100 + .25, f"target {float(a) * 100:.0f}%", ha="left", va="bottom",
                 fontsize=9, color=DARK)
-    ax.set_xticks(x); ax.set_xticklabels(["alpha = 0.05", "alpha = 0.10"])
+    ax.set_xticks(x); ax.set_xticklabels(["α = 0.05", "α = 0.10"])
     ax.set_ylabel("critical patients released, 2017-19 (%)"); ax.set_ylim(0, 21)
     ax.yaxis.grid(True); ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="upper left")
@@ -380,7 +380,7 @@ def fig_attribution():
     ax.set_xlim(-1.55, 1.95)
     ax.set_xlabel("leave-one-word-out effect on Bio_ClinicalBERT logit")
     ax.xaxis.grid(True); ax.set_axisbelow(True)
-    ax.text(.98, .03, f"Spearman rho vs bag-of-words\nLR coefficient = {rho:.2f}", transform=ax.transAxes,
+    ax.text(.98, .03, f"Spearman ρ vs bag-of-words\nLR coefficient = {rho:.2f}", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=9.5)
     ax.legend(handles=[Patch(color=DARK, label="raises risk"), Patch(color=GREY, label="lowers risk"),
                        Patch(color=BLUE, label="generic symptom word")], frameon=False, loc="upper left")
