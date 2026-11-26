@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="TriageDeferralAudit/figures/banner.png" alt="Abstract illustration: complaint words drift towards a decision threshold; specific high-risk words are held back and vague ones slip past" width="100%">
+</p>
+
 # **Subgroup Failures of Calibrated Deferral in Emergency Triage: An Audit with Clinical Language Models**
 
 ## **Abstract**
@@ -279,7 +283,7 @@ TriageDeferralAudit/
 | 5. Chief complaint only | `prep_complaint_data.py`, `complaint_baselines.py`, `finetune_complaint.py`, `analyze_complaint.py`, `attribution.py` | `complaint_report.txt`, `attribution_report.txt` |
 | 6. Probes | `make_probe_sets.py`, `probe_gbm.py`, `score_probes.py`, `analyze_probes.py`, `analyze_cf_floor.py`, `probe_seeds.py` | `probe_report.txt`, `cf_floor_report.txt`, `probe_seeds_report.txt` |
 | 7. Audits and repair | `analyze_subgroups.py`, `robust_stats.py`, `language_groups.py`, `calibration_report.py`, `analyze_missed_text.py` | `robust_report.txt`, `language_groups_report.txt` |
-| 8. Hardening and figures | `stats_hardening.py` (multiple-comparison tests), `review_fixes.py` (process-cue check, gaps outside the partition), `hardening2.py` (tie-breaking, corrected bootstrap, cross-fit odds ratios), `make_figures.py` (reads `results/` only), `make_pipeline_figure.py` | `stats_hardening_report.txt`, `review_fixes_report.txt`, `hardening2_report.txt`, `figures/` |
+| 8. Hardening and figures | `stats_hardening.py` (multiple-comparison tests), `review_fixes.py` (process-cue check, gaps outside the partition), `hardening2.py` (tie-breaking, corrected bootstrap, cross-fit odds ratios), `make_figures.py` (reads `results/` only), `make_pipeline_figure.py`, `make_banner.py` | `stats_hardening_report.txt`, `review_fixes_report.txt`, `hardening2_report.txt`, `figures/` |
 
 </div>
 
