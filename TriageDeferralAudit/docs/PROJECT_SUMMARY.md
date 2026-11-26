@@ -7,8 +7,8 @@ Not clinician-reviewed, not peer-reviewed. All results are final as of 2026-11-1
 An emergency-department (ED) triage assistant that auto-releases low-risk patients needs a limit on how often it releases a critically ill patient.
 We attach a trajectory-level conformal release rule to scorers that read staged clinical information, and ask what language models change.
 The rule meets its target on real data (4.95% missed for a 5% target) but its guarantee is fragile: it drifts across years and, more importantly,
-hides large subgroup gaps. Critical patients who arrive on foot (42% missed vs 1.8% for ambulance arrivals), who are under 40, who are female, or whose
-complaint names no high-risk finding (13-17% missed vs 0.7% when it does; 7-9% vs 0.4-0.9% once process cues 'transfer' and 'code' are removed from the term list, see 4.3) are released far more often, and each effect persists after adjustment.
+hides large subgroup gaps. Critical patients who are walk-in arrivals (42% missed vs 1.8% for ambulance arrivals), who are under 40, who are female, or whose
+complaint names no high-risk finding (7-9% missed vs 0.4-0.9% when it does, once process cues 'transfer' and 'code' are removed from the term list; 13-17% vs 0.7% with the original list, see 4.3) are released far more often, and each effect persists after adjustment.
 Fine-tuned clinical language models (BioBERT, Bio_ClinicalBERT) beat a structured model only slightly (AUROC +0.006 at the last stage, 3 seeds) and, on the
 chief complaint alone, match a character n-gram logistic regression. They do not close the gaps. Controlled probes show strong response to alarming evidence,
 weak response to reassuring evidence, and sensitivity to casing and typos. A repair that needs no demographic attribute, thresholds grouped by complaint
@@ -78,7 +78,7 @@ All numbers: staged scorers, one global threshold, recent-label calibration, alp
   named 0.9% / 0.4%, 3+ words no term 7.6% / 8.9%, 2 words 7.2% / 6.6%, 1 word 6.5% / 4.4%. The gap is therefore real but about half the size first reported (about 7-9% vs under 1%, not 13-17% vs 0.7%); the larger figure partly reflects a transfer-status proxy.
 * **Gaps overlap but persist after adjustment.** Walk-in arrivals who are under 40 are missed 81% of the time (GBM; n = 93; Bio_ClinicalBERT 62%). Adjusted odds ratios that a *critical* patient is released
   (reference: ambulance/other arrival, age 40-64, male, named term): GBM walk-in 33.7 [23.1, 56.1], age under 40 5.9 [3.9, 9.0], female 2.2 [1.7, 3.2], no named term 6.5 [4.0, 10.6];
-  Bio_ClinicalBERT walk-in 9.5 [6.8, 13.8], under 40 3.5 [2.3, 5.5], female 2.5 [1.9, 3.4], no named term 6.2 [4.4, 9.1]. These are audit associations, not causal claims.
+  Bio_ClinicalBERT walk-in 9.5 [6.8, 13.8], under 40 3.5 [2.3, 5.5], female 2.5 [1.9, 3.4], no named term 6.2 [4.4, 9.1]. These single-split estimates are superseded by the cross-fit estimates in 4.7. These are audit associations, not causal claims.
 * **The findings do not depend on the outcome definition.** Across ICU windows of 12, 24, 48 hours and "any ICU or in-hospital death": walk-in miss 37-44% (GBM) / 27-34% (Bio_ClinicalBERT), ambulance 1.3-2.3% / 2.7-3.3%,
   two-word complaints 11-15% / 12-13%, named-term complaints 0.6-1.0% / 1.1-1.4%.
 * **The gaps are not caused by weak discrimination.** Within-group AUROC is 0.78-0.86 in every complaint-specificity group; scores simply carry each group's base rate, so one global threshold releases critical patients
