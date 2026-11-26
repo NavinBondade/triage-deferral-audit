@@ -20,7 +20,13 @@ Information arrives in four stages. S0 holds age, sex, arrival mode and chief co
 
 A scorer gives P(critical) at each stage. The rule releases a patient at the first stage where the score falls below a threshold lambda times a stage weight g_t. "Ever released" is then equivalent to min over t of s_t / g_t being at most lambda, so a split-conformal quantile taken over critical calibration cases controls the probability that a critical patient is ever released, across all stages. Calibrating each stage separately lets misses accumulate; the single trajectory-level statistic does not.
 
-We add three variants: a high-probability (PAC) version using binomial order statistics, rolling recalibration on recent labelled cases, and group-conditional (Mondrian) thresholds interpolated with the global threshold by a weight tau (0 is global, 1 is fully group-specific). Safety comes from calibration, and the scorer decides only how many patients can be released. For this reason we always report the share of non-critical patients released next to the miss rate, since a rule that defers everyone is trivially safe.
+We add three variants: a high-probability (PAC) version using binomial order statistics, rolling recalibration on recent labelled cases, and group-conditional (Mondrian) thresholds interpolated with the global threshold by a weight tau (0 is global, 1 is fully group-specific). Figure 1 summarises the pipeline. Safety comes from calibration, and the scorer decides only how many patients can be released. For this reason we always report the share of non-critical patients released next to the miss rate, since a rule that defers everyone is trivially safe.
+
+<p align="center">
+  <img src="TriageDeferralAudit/figures/fig_pipeline.png" alt="Figure 1: study pipeline" width="760">
+</p>
+
+<p align="center"><b>Figure 1.</b> <i>Study pipeline. Staged scorers feed a trajectory-level conformal release rule (highlighted), whose release and defer decisions are then audited by subgroup, probe, attribution and repair analyses.</i></p>
 
 ## **4. Evaluation Design**
 
@@ -69,10 +75,10 @@ On the one field that is real text, fine-tuned clinical language models are no b
 ## **7. Who Is Missed**
 
 <p align="center">
-  <img src="TriageDeferralAudit/figures/fig1_subgroup_miss.png" alt="Figure 1: subgroup miss rates" width="760">
+  <img src="TriageDeferralAudit/figures/fig1_subgroup_miss.png" alt="Figure 2: subgroup miss rates" width="760">
 </p>
 
-<p align="center"><b>Figure 1.</b> <i>Miss rate among critical patients by subgroup under one global threshold (alpha 0.05, recent-label calibration), with bootstrap intervals, for the structured scorer and Bio_ClinicalBERT.</i></p>
+<p align="center"><b>Figure 2.</b> <i>Miss rate among critical patients by subgroup under one global threshold (alpha 0.05, recent-label calibration), with bootstrap intervals, for the structured scorer and Bio_ClinicalBERT.</i></p>
 
 <div align="center">
 
@@ -105,10 +111,10 @@ With stays assigned to a half before resampling, the walk-in miss is 42.3% [29.6
 ## **8. What the Models Do with Evidence and Wording**
 
 <p align="center">
-  <img src="TriageDeferralAudit/figures/fig3_probes.png" alt="Figure 2: evidence and wording probes" width="560">
+  <img src="TriageDeferralAudit/figures/fig3_probes.png" alt="Figure 3: evidence and wording probes" width="560">
 </p>
 
-<p align="center"><b>Figure 2.</b> <i>Response of the fine-tuned models to counterfactual evidence flips and to meaning-preserving wording edits (Bio_ClinicalBERT, three seeds).</i></p>
+<p align="center"><b>Figure 3.</b> <i>Response of the fine-tuned models to counterfactual evidence flips and to meaning-preserving wording edits (Bio_ClinicalBERT, three seeds).</i></p>
 
 Probes below are for Bio_ClinicalBERT over three seeds unless stated.
 
@@ -121,10 +127,10 @@ Probes below are for Bio_ClinicalBERT over three seeds unless stated.
 ## **9. A Language-Defined Repair**
 
 <p align="center">
-  <img src="TriageDeferralAudit/figures/fig2_frontier.png" alt="Figure 3: equity-efficiency frontier" width="520">
+  <img src="TriageDeferralAudit/figures/fig2_frontier.png" alt="Figure 4: equity-efficiency frontier" width="520">
 </p>
 
-<p align="center"><b>Figure 3.</b> <i>Equity-efficiency frontier as thresholds move from global (tau = 0) to group-specific (tau = 1), for several partitions.</i></p>
+<p align="center"><b>Figure 4.</b> <i>Equity-efficiency frontier as thresholds move from global (tau = 0) to group-specific (tau = 1), for several partitions.</i></p>
 
 <div align="center">
 
@@ -177,7 +183,7 @@ TriageDeferralAudit/
   scripts/                       experiments (run order below) and resumable GPU queue runners (*.sh)
   tests/                         17 tests
   results/                       aggregate text reports and JSON summaries (no patient-level rows)
-  figures/                       the three figures above
+  figures/                       the figures above
   data/                          not included; see data access
   outputs/                       written by the scripts; git-ignored
   checkpoints/                   fine-tuned models; git-ignored
@@ -194,7 +200,7 @@ TriageDeferralAudit/
 | 5. Chief complaint only | `prep_complaint_data.py`, `complaint_baselines.py`, `finetune_complaint.py`, `analyze_complaint.py`, `attribution.py` | `complaint_report.txt`, `attribution_report.txt` |
 | 6. Probes | `make_probe_sets.py`, `probe_gbm.py`, `score_probes.py`, `analyze_probes.py`, `analyze_cf_floor.py`, `probe_seeds.py` | `probe_report.txt`, `cf_floor_report.txt`, `probe_seeds_report.txt` |
 | 7. Audits and repair | `analyze_subgroups.py`, `robust_stats.py`, `language_groups.py`, `calibration_report.py`, `analyze_missed_text.py` | `robust_report.txt`, `language_groups_report.txt` |
-| 8. Hardening and figures | `stats_hardening.py`, `review_fixes.py`, `hardening2.py`, `make_figures.py` | `stats_hardening_report.txt`, `hardening2_report.txt`, `figures/` |
+| 8. Hardening and figures | `stats_hardening.py`, `review_fixes.py`, `hardening2.py`, `make_figures.py`, `make_pipeline_figure.py` | `stats_hardening_report.txt`, `hardening2_report.txt`, `figures/` |
 
 </div>
 
