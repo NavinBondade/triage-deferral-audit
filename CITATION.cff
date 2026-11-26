@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Subgroup Failures of a Calibrated Deferral Rule for Emergency Triage"
+title: "Subgroup Failures of Calibrated Deferral in Emergency Triage: An Audit with Clinical Language Models"
 type: software
 authors:
   - family-names: "Bondade"

@@ -1,4 +1,4 @@
-# **Subgroup Failures of a Calibrated Deferral Rule for Emergency Triage**
+# **Subgroup Failures of Calibrated Deferral in Emergency Triage: An Audit with Clinical Language Models**
 
 ## **Abstract**
 
@@ -319,7 +319,7 @@ Fine-tuning needs a GPU. The reported runs used a single laptop GPU with 8 GB of
 ```
 @misc{bondade2026triage,
   author       = {Bondade, Navin},
-  title        = {Subgroup Failures of a Calibrated Deferral Rule for Emergency Triage},
+  title        = {Subgroup Failures of Calibrated Deferral in Emergency Triage: An Audit with Clinical Language Models},
   year         = {2026},
   howpublished = {GitHub repository},
   url          = {https://github.com/NavinBondade/triage-deferral-audit}
