@@ -1,0 +1,20 @@
+
+=== alpha=0.05 (mean over 1000 random pool/eval splits of 2017-19) ===
+plain (calibrated 2014-16)          miss=0.0600  sd=0.0034  P(>alpha)=0.99  released=0.668
+recent m=   25 critical cases       miss=0.0367  sd=0.0370  P(>alpha)=0.26  released=0.497
+recent m=   50 critical cases       miss=0.0386  sd=0.0268  P(>alpha)=0.28  released=0.546
+recent m=  100 critical cases       miss=0.0489  sd=0.0213  P(>alpha)=0.43  released=0.616
+recent m=  250 critical cases       miss=0.0472  sd=0.0139  P(>alpha)=0.38  released=0.618
+recent m=  500 critical cases       miss=0.0492  sd=0.0103  P(>alpha)=0.44  released=0.630
+recent m= 1000 critical cases       miss=0.0495  sd=0.0081  P(>alpha)=0.46  released=0.633
+recent m= 2000 critical cases       miss=0.0498  sd=0.0066  P(>alpha)=0.47  released=0.635
+
+=== alpha=0.1 (mean over 1000 random pool/eval splits of 2017-19) ===
+plain (calibrated 2014-16)          miss=0.1047  sd=0.0044  P(>alpha)=0.85  released=0.776
+recent m=   25 critical cases       miss=0.0769  sd=0.0532  P(>alpha)=0.27  released=0.670
+recent m=   50 critical cases       miss=0.0977  sd=0.0408  P(>alpha)=0.44  released=0.744
+recent m=  100 critical cases       miss=0.1008  sd=0.0303  P(>alpha)=0.47  released=0.759
+recent m=  250 critical cases       miss=0.0992  sd=0.0197  P(>alpha)=0.46  released=0.762
+recent m=  500 critical cases       miss=0.0994  sd=0.0143  P(>alpha)=0.47  released=0.763
+recent m= 1000 critical cases       miss=0.1000  sd=0.0109  P(>alpha)=0.51  released=0.765
+recent m= 2000 critical cases       miss=0.0997  sd=0.0090  P(>alpha)=0.51  released=0.765

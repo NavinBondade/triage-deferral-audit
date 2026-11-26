@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+torch
+transformers
+peft
+pytest
+requests
+sentence-transformers  # only for scripts/embed_complaints.py (exploratory, not used in reported results)

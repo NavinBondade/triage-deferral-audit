@@ -1,0 +1,150 @@
+{
+  "0.05": {
+    "flat_same_period": {
+      "miss_rate": 0.04732690622261174,
+      "n_critical": 1141,
+      "release_rate_noncritical": 0.6904432132963989,
+      "defer_rate_overall": 0.3566523329696425,
+      "mean_release_step_noncritical": 0.5600802407221664,
+      "cum_release_by_step_noncritical": [
+        0.471398891966759,
+        0.58898891966759,
+        0.6242382271468144,
+        0.6904432132963989
+      ]
+    },
+    "flat_later_period": {
+      "miss_rate": 0.0600083927822073,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.6652368080855565,
+      "defer_rate_overall": 0.3864385524901469,
+      "mean_release_step_noncritical": 0.5424726908694756,
+      "cum_release_by_step_noncritical": [
+        0.4568496102166334,
+        0.5738433815176088,
+        0.6041446311748345,
+        0.6652368080855565
+      ]
+    },
+    "tuned_same_period": {
+      "miss_rate": 0.044697633654688866,
+      "n_critical": 1141,
+      "release_rate_noncritical": 0.6981301939058172,
+      "defer_rate_overall": 0.34972081381169373,
+      "mean_release_step_noncritical": 1.8550739013986708,
+      "cum_release_by_step_noncritical": [
+        0.06682825484764543,
+        0.2742382271468144,
+        0.4582409972299169,
+        0.6981301939058172
+      ]
+    },
+    "tuned_later_period": {
+      "miss_rate": 0.056861099454469155,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.6798683746621225,
+      "defer_rate_overall": 0.37332497312791113,
+      "mean_release_step_noncritical": 1.8061077499279747,
+      "cum_release_by_step_noncritical": [
+        0.07903396403807733,
+        0.28064402397461513,
+        0.4520115955654797,
+        0.6798683746621225
+      ]
+    },
+    "naive_stagewise_later_period": {
+      "miss_rate": 0.10071338648762064,
+      "release_rate_noncritical": 0.7504015356289419
+    },
+    "esi_only_later_period": {
+      "miss_rate": 0.019093579521611413,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.17857562580796804,
+      "defer_rate_overall": 0.8350412038695808,
+      "mean_release_step_noncritical": 0.0,
+      "cum_release_by_step_noncritical": [
+        0.17857562580796804
+      ]
+    },
+    "tuned_profile_g": [
+      1.0,
+      1.9477340410546757,
+      3.7936678946831774,
+      7.38905609893065
+    ]
+  },
+  "0.1": {
+    "flat_same_period": {
+      "miss_rate": 0.09728308501314636,
+      "n_critical": 1141,
+      "release_rate_noncritical": 0.8016620498614958,
+      "defer_rate_overall": 0.24991977408382005,
+      "mean_release_step_noncritical": 0.44341741534208706,
+      "cum_release_by_step_noncritical": [
+        0.5916204986149585,
+        0.7110803324099723,
+        0.746814404432133,
+        0.8016620498614958
+      ]
+    },
+    "flat_later_period": {
+      "miss_rate": 0.10386067981535879,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.7701845105182747,
+      "defer_rate_overall": 0.28670727337871726,
+      "mean_release_step_noncritical": 0.44724193179217214,
+      "cum_release_by_step_noncritical": [
+        0.5690053668664551,
+        0.6818858463587574,
+        0.7152035100090101,
+        0.7701845105182747
+      ]
+    },
+    "tuned_same_period": {
+      "miss_rate": 0.08588957055214724,
+      "n_critical": 1141,
+      "release_rate_noncritical": 0.8115650969529086,
+      "defer_rate_overall": 0.24157627880110388,
+      "mean_release_step_noncritical": 1.456011605085758,
+      "cum_release_by_step_noncritical": [
+        0.1793628808864266,
+        0.4440443213296399,
+        0.6296398891966759,
+        0.8115650969529086
+      ]
+    },
+    "tuned_later_period": {
+      "miss_rate": 0.10218212337389845,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.7930818349198887,
+      "defer_rate_overall": 0.265908276603368,
+      "mean_release_step_noncritical": 1.4165225981723883,
+      "cum_release_by_step_noncritical": [
+        0.19457828965409174,
+        0.4489951815724527,
+        0.6122536921690759,
+        0.7930818349198887
+      ]
+    },
+    "naive_stagewise_later_period": {
+      "miss_rate": 0.1716323961393202,
+      "release_rate_noncritical": 0.8531750695342186
+    },
+    "esi_only_later_period": {
+      "miss_rate": 0.03965589592950063,
+      "n_critical": 4766,
+      "release_rate_noncritical": 0.2760410545696713,
+      "defer_rate_overall": 0.7441418846291652,
+      "mean_release_step_noncritical": 0.0,
+      "cum_release_by_step_noncritical": [
+        0.2760410545696713
+      ]
+    },
+    "tuned_profile_g": [
+      1.0,
+      1.9477340410546757,
+      3.7936678946831774,
+      7.38905609893065
+    ]
+  }
+}

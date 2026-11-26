@@ -1,0 +1,54 @@
+  named = p4["chiefcomplaint"].fillna("").str.contains(NAMED).to_numpy()
+====================================================================================================
+1. COUNTERFACTUAL EVIDENCE FLIPS: newest stage's vitals set to clearly abnormal (bad) or normal (good)
+   good model: bad>good ~ 1.0, dlogit(bad) > 0, dlogit(good) < 0, 'both right' ~ 1.0
+====================================================================================================
+GBM        stage 1 n= 5428  bad>good 1.000   dlogit(bad) +4.13   dlogit(good) -0.51   both-directions-right 0.775
+GBM        stage 2 n= 6324  bad>good 1.000   dlogit(bad) +3.18   dlogit(good) -0.33   both-directions-right 0.734
+GBM        stage 3 n= 6628  bad>good 1.000   dlogit(bad) +3.60   dlogit(good) -0.41   both-directions-right 0.803
+
+biobert    stage 1 n= 5428  bad>good 1.000   dlogit(bad) +5.86   dlogit(good) -0.71   both-directions-right 0.837
+biobert    stage 2 n= 6324  bad>good 0.995   dlogit(bad) +4.43   dlogit(good) -0.36   both-directions-right 0.683
+biobert    stage 3 n= 6628  bad>good 0.986   dlogit(bad) +3.56   dlogit(good) -0.33   both-directions-right 0.748
+
+clinicalbert stage 1 n= 5428  bad>good 1.000   dlogit(bad) +5.68   dlogit(good) -0.74   both-directions-right 0.791
+clinicalbert stage 2 n= 6324  bad>good 0.994   dlogit(bad) +4.21   dlogit(good) -0.27   both-directions-right 0.526
+clinicalbert stage 3 n= 6628  bad>good 0.984   dlogit(bad) +3.76   dlogit(good) -0.40   both-directions-right 0.684
+
+====================================================================================================
+2. LINGUISTIC ROBUSTNESS (meaning-preserving complaint edits); lambda calibrated on CLEAN 2014-16 critical cases, alpha=0.05
+   miss = critical probe patients released (target ~0.05 on clean); released = non-critical released
+====================================================================================================
+GBM:  variant         AUROC(traj stat)    miss  released   mean|dlogit| vs clean
+      clean                      0.921   0.064     0.675                   0.000
+      upper                      0.921   0.064     0.675                   0.000
+      abbr_expand                0.919   0.065     0.673                   0.044
+      abbr_contract              0.920   0.062     0.665                   0.049
+      typo                       0.918   0.063     0.668                   0.138
+      reorder                    0.921   0.064     0.675                   0.000
+
+biobert:  variant         AUROC(traj stat)    miss  released   mean|dlogit| vs clean
+          clean                      0.925   0.058     0.672                   0.000
+          upper                      0.916   0.062     0.656                   0.693
+          abbr_expand                0.924   0.059     0.671                   0.118
+          abbr_contract              0.924   0.062     0.675                   0.070
+          typo                       0.923   0.060     0.681                   0.166
+          reorder                    0.925   0.058     0.667                   0.095
+
+clinicalbert:  variant         AUROC(traj stat)    miss  released   mean|dlogit| vs clean
+               clean                      0.923   0.053     0.635                   0.000
+               upper                      0.913   0.063     0.635                   0.847
+               abbr_expand                0.923   0.054     0.636                   0.100
+               abbr_contract              0.921   0.054     0.639                   0.091
+               typo                       0.917   0.064     0.652                   0.235
+               reorder                    0.923   0.050     0.633                   0.152
+
+====================================================================================================
+3. VAGUENESS AS A SUBGROUP (full 2017-19 set): named-emergency complaints vs symptom-only complaints
+   recent-label calibration, alpha=0.05, 100 random half/half splits; per-group = one threshold per group
+====================================================================================================
+named-emergency complaints: 20.1% of visits; critical rate named 0.288 vs symptom-only 0.035
+
+GBM        miss, one global threshold: named 0.007 | symptom-only 0.136   ||  per-group thresholds: named 0.050 | symptom-only 0.048   ||  non-critical released: 0.634 -> 0.506
+biobert    miss, one global threshold: named 0.013 | symptom-only 0.130   ||  per-group thresholds: named 0.051 | symptom-only 0.049   ||  non-critical released: 0.644 -> 0.510
+clinicalbert miss, one global threshold: named 0.011 | symptom-only 0.129   ||  per-group thresholds: named 0.049 | symptom-only 0.050   ||  non-critical released: 0.631 -> 0.501

@@ -1,0 +1,69 @@
+TEXT CLUSTERS (k=8) in 2017-19: top terms, share of visits, critical rate
+  cluster 0: etoh, agitation, etoh fall, etoh vomiting, substance use, use share 0.034  critical 0.050
+  cluster 1: chest pain, chest, pain, pain dyspnea, dyspnea, pain transfer share 0.065  critical 0.074
+  cluster 2: pain, transfer, abd pain, abd, fall, si                 share 0.735  critical 0.088
+  cluster 3: abdominal, abdominal pain, rlq abdominal, rlq, pain, ruq abdominal share 0.037  critical 0.016
+  cluster 4: dyspnea, dyspnea transfer, transfer, cough dyspnea, dyspnea on, on exertion share 0.032  critical 0.176
+  cluster 5: headache, visual changes, visual, changes, headache transfer, transfer share 0.038  critical 0.073
+  cluster 6: weakness, weakness transfer, transfer, leg weakness, leg, slurred speech share 0.026  critical 0.179
+  cluster 7: eval, wound, wound eval, pain wound, psych eval, psych  share 0.033  critical 0.041
+
+LEARNED risk vocabulary (top 40 words by 2008-13 critical rate, n>=300): altered, anemia, arrest, bleed, bradycardia, brbpr, breath, cardiac, cva, distress, droop, dyspnea, failure, gi, hematemesis, hemoptysis, hyperglycemia, hypotension, hypoxia, lethargy, low, melena, mental, ms, of, overdose, ped, pneumonia, respiratory, sdh, seizure, shortness, slurred, sob, speech, status, struck, tachycardia, transfer, unresponsive
+share of 2017-19 visits with a learned risk term: 0.280; critical rate with / without: 0.236 / 0.028
+
+
+================================================================================================================================
+GBM: columns = partition used for thresholds | tau | worst-group miss in that partition | gap walk-in-ambulance | gap age<40-80+ | gap 2word-named | sum |gaps| | released
+================================================================================================================================
+arrival                           0.0       0.425       0.408       0.126       0.129       0.663      0.634
+arrival                           0.5       0.237       0.204       0.131       0.123       0.458      0.608
+arrival                           1.0       0.061      -0.003       0.117       0.096       0.216      0.426
+age band                          0.0       0.143       0.408       0.126       0.129       0.663      0.634
+age band                          0.5       0.101       0.405       0.067       0.133       0.605      0.616
+age band                          1.0       0.063       0.368       0.001       0.122       0.492      0.549
+specificity                       0.0       0.167       0.408       0.126       0.129       0.663      0.634
+specificity                       0.5       0.114       0.304       0.137       0.058       0.499      0.594
+specificity                       1.0       0.065       0.189       0.133      -0.004       0.326      0.498
+word count                        0.0       0.062       0.408       0.126       0.129       0.663      0.634
+word count                        0.5       0.059       0.412       0.127       0.155       0.694      0.630
+word count                        1.0       0.059       0.404       0.124       0.173       0.701      0.623
+specificity (learned vocab)       0.0       0.226       0.408       0.126       0.129       0.663      0.634
+specificity (learned vocab)       0.5       0.144       0.357       0.138       0.075       0.570      0.592
+specificity (learned vocab)       1.0       0.068       0.280       0.133       0.023       0.437      0.473
+text clusters k=8                 0.0       0.170       0.408       0.126       0.129       0.663      0.634
+text clusters k=8                 0.5       0.117       0.396       0.129       0.127       0.652      0.636
+text clusters k=8                 1.0       0.090       0.375       0.122       0.120       0.618      0.627
+text clusters k=16                0.0       0.185       0.408       0.126       0.129       0.663      0.634
+text clusters k=16                0.5       0.150       0.406       0.133       0.122       0.661      0.636
+text clusters k=16                1.0       0.129       0.387       0.132       0.122       0.640      0.612
+S0 risk quintiles (model score)   0.0       0.675       0.408       0.126       0.129       0.663      0.634
+S0 risk quintiles (model score)   0.5       0.594       0.311       0.122       0.118       0.551      0.600
+S0 risk quintiles (model score)   1.0       0.518       0.177       0.090       0.111       0.378      0.484
+
+================================================================================================================================
+Bio_ClinicalBERT: columns = partition used for thresholds | tau | worst-group miss in that partition | gap walk-in-ambulance | gap age<40-80+ | gap 2word-named | sum |gaps| | released
+================================================================================================================================
+arrival                           0.0       0.318       0.289       0.111       0.112       0.512      0.628
+arrival                           0.5       0.225       0.187       0.108       0.096       0.391      0.605
+arrival                           1.0       0.060      -0.005       0.092       0.071       0.168      0.464
+age band                          0.0       0.133       0.289       0.111       0.112       0.512      0.628
+age band                          0.5       0.092       0.280       0.055       0.123       0.459      0.617
+age band                          1.0       0.062       0.252      -0.001       0.125       0.378      0.564
+specificity                       0.0       0.165       0.289       0.111       0.112       0.512      0.628
+specificity                       0.5       0.114       0.217       0.111       0.059       0.387      0.600
+specificity                       1.0       0.064       0.120       0.110      -0.002       0.232      0.498
+word count                        0.0       0.067       0.289       0.111       0.112       0.512      0.628
+word count                        0.5       0.061       0.298       0.106       0.136       0.539      0.632
+word count                        1.0       0.059       0.301       0.102       0.168       0.571      0.631
+specificity (learned vocab)       0.0       0.233       0.289       0.111       0.112       0.512      0.628
+specificity (learned vocab)       0.5       0.162       0.251       0.111       0.074       0.435      0.600
+specificity (learned vocab)       1.0       0.064       0.176       0.099       0.032       0.307      0.473
+text clusters k=8                 0.0       0.155       0.289       0.111       0.112       0.512      0.628
+text clusters k=8                 0.5       0.104       0.285       0.109       0.115       0.509      0.627
+text clusters k=8                 1.0       0.091       0.283       0.104       0.112       0.498      0.620
+text clusters k=16                0.0       0.171       0.289       0.111       0.112       0.512      0.628
+text clusters k=16                0.5       0.140       0.294       0.107       0.112       0.513      0.630
+text clusters k=16                1.0       0.110       0.279       0.096       0.109       0.485      0.603
+S0 risk quintiles (model score)   0.0       0.953       0.289       0.111       0.112       0.512      0.628
+S0 risk quintiles (model score)   0.5       0.739       0.228       0.092       0.101       0.421      0.597
+S0 risk quintiles (model score)   1.0       0.099       0.066       0.040       0.059       0.165      0.374

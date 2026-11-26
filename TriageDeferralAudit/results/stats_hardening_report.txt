@@ -1,0 +1,30 @@
+
+============================================================================================================================================
+GBM: miss rate of group vs reference among critical patients (cross-fitted, alpha=0.05); family size 9
+============================================================================================================================================
+attribute   group                     ref            n_crit    miss ref miss    diff   +-sd  Cohen h     OR         p    Holm p      BH q  sig
+arrival     Other                     AMBULANCE        1399   0.001    0.017  -0.016  0.001    -0.19   0.10   1.6e-07   6.4e-07   2.4e-07  *
+arrival     WALK IN                   AMBULANCE         437   0.424    0.017  +0.407  0.006    +1.15  36.30    5e-123  4.5e-122  4.5e-122  *
+age band    65-79                     40-64            1416   0.032    0.047  -0.015  0.001    -0.08   0.59    0.0072    0.0072    0.0072  *
+age band    80+                       40-64            1072   0.017    0.047  -0.031  0.001    -0.18   0.32   5.5e-06   1.6e-05   7.1e-06  *
+age band    <40                       40-64             688   0.143    0.047  +0.096  0.003    +0.34   3.61   5.9e-16   3.5e-15   1.3e-15  *
+sex         Female                    Male             2123   0.063    0.039  +0.024  0.001    +0.11   1.62   0.00033   0.00065   0.00037  *
+specificity 1 word / empty            named emergency term    375   0.075    0.007  +0.068  0.003    +0.39   9.90   4.4e-13   2.2e-12   7.9e-13  *
+specificity 2 words                   named emergency term    487   0.137    0.007  +0.130  0.004    +0.59  20.35   2.2e-38   1.5e-37   6.5e-38  *
+specificity 3+ words, no named term   named emergency term    712   0.169    0.007  +0.161  0.002    +0.68  28.22   2.2e-70   1.8e-69   9.9e-70  *
+9 of 9 contrasts survive Holm correction at 0.05; 9 survive BH FDR 0.05
+
+============================================================================================================================================
+Bio_ClinicalBERT: miss rate of group vs reference among critical patients (cross-fitted, alpha=0.05); family size 9
+============================================================================================================================================
+attribute   group                     ref            n_crit    miss ref miss    diff   +-sd  Cohen h     OR         p    Holm p      BH q  sig
+arrival     Other                     AMBULANCE        1399   0.008    0.029  -0.022  0.001    -0.17   0.32   1.1e-05   3.4e-05   1.5e-05  *
+arrival     WALK IN                   AMBULANCE         437   0.320    0.029  +0.290  0.004    +0.86  15.49   2.8e-74   2.5e-73   2.5e-73  *
+age band    65-79                     40-64            1416   0.032    0.047  -0.015  0.001    -0.08   0.64     0.021     0.021     0.021  *
+age band    80+                       40-64            1072   0.023    0.047  -0.024  0.001    -0.13   0.45   0.00043   0.00087   0.00049  *
+age band    <40                       40-64             688   0.134    0.047  +0.087  0.003    +0.31   3.00   1.4e-11   8.3e-11   3.1e-11  *
+sex         Female                    Male             2123   0.067    0.036  +0.031  0.002    +0.14   1.88   2.6e-06   1.1e-05   3.9e-06  *
+specificity 1 word / empty            named emergency term    375   0.053    0.012  +0.041  0.004    +0.25   4.88   2.4e-07   1.2e-06   4.4e-07  *
+specificity 2 words                   named emergency term    487   0.125    0.012  +0.114  0.002    +0.51  11.83   8.1e-31   5.7e-30   2.4e-30  *
+specificity 3+ words, no named term   named emergency term    712   0.167    0.012  +0.155  0.003    +0.62  16.05   9.6e-58   7.7e-57   4.3e-57  *
+9 of 9 contrasts survive Holm correction at 0.05; 9 survive BH FDR 0.05

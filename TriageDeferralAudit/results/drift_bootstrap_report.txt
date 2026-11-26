@@ -1,0 +1,14 @@
+critical cases: cal=2377  later=4766   (B=2000 bootstrap replicates)
+
+alpha=0.05
+  control (same period, half/half)  miss mean 0.0495  90% [0.0353, 0.0648]
+  plain   (cal 2014-16 -> 2017-19)   miss mean 0.0589  90% [0.0501, 0.0678]
+  weighted                           miss mean 0.0670  90% [0.0583, 0.0787]
+  P(plain miss > alpha) = 0.95   P(weighted miss > alpha) = 1.00   P(control miss > alpha) = 0.47
+
+alpha=0.1
+  control (same period, half/half)  miss mean 0.0991  90% [0.0799, 0.1203]
+  plain   (cal 2014-16 -> 2017-19)   miss mean 0.1044  90% [0.0940, 0.1152]
+  weighted                           miss mean 0.1200  90% [0.1089, 0.1303]
+  P(plain miss > alpha) = 0.74   P(weighted miss > alpha) = 1.00   P(control miss > alpha) = 0.48
+

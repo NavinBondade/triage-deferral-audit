@@ -1,0 +1,65 @@
+model: outputs/ckpt_complaint_clinicalbert_c1
+complaints analysed: 8000 (>=2 words), variant texts: 24509, words with n>=30: 127
+Spearman correlation between the language model's leave-one-out word effect and the bag-of-words LR coefficient: rho=0.722 (p=1.0e-20, 121 words)
+mean LM effect: named-emergency words +0.72 (n words=9) | generic symptom words -0.08 (n words=15)
+
+top 20 words that RAISE risk (LM effect in logits, n):
+  ich               +1.54  n=61
+  hypotension       +1.27  n=45
+  fever             +1.21  n=275
+  droop             +1.14  n=30
+  transfer          +1.09  n=1632
+  sah               +1.04  n=54
+  tachycardia       +1.03  n=45
+  cva               +1.02  n=44
+  overdose          +1.01  n=36
+  weakness          +0.63  n=222
+  dyspnea           +0.62  n=292
+  brbpr             +0.60  n=73
+  speech            +0.56  n=30
+  jaundice          +0.55  n=39
+  sdh               +0.51  n=59
+  rib               +0.43  n=47
+  swelling          +0.41  n=221
+  chest             +0.38  n=613
+  distention        +0.38  n=30
+  vomiting          +0.37  n=108
+
+top 20 words that LOWER risk:
+  bite              -1.15  n=43
+  abscess           -1.11  n=49
+  urinary           -1.01  n=69
+  mri               -0.99  n=35
+  testicular        -0.99  n=31
+  rash              -0.98  n=60
+  lac               -0.96  n=30
+  vaginal           -0.94  n=127
+  sore              -0.94  n=135
+  visual            -0.89  n=93
+  rlq               -0.88  n=128
+  rectal            -0.84  n=34
+  llq               -0.83  n=53
+  pregnant          -0.83  n=98
+  finger            -0.82  n=148
+  nstemi            -0.80  n=32
+  pelvic            -0.80  n=31
+  anxiety           -0.79  n=50
+  elbow             -0.77  n=50
+  ruq               -0.72  n=55
+
+generic symptom words:
+  abd               +0.23  n=842
+  abdominal         +0.13  n=400
+  arm               -0.54  n=156
+  back              -0.39  n=366
+  chest             +0.38  n=613
+  cough             -0.38  n=122
+  dizziness         -0.32  n=202
+  fall              +0.01  n=708
+  fever             +1.21  n=275
+  headache          -0.56  n=290
+  leg               -0.58  n=292
+  nausea            -0.37  n=119
+  neck              -0.52  n=130
+  pain              -0.22  n=3764
+  weakness          +0.63  n=222

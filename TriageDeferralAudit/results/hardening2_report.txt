@@ -1,0 +1,60 @@
+
+========================================================================================================================
+GBM
+========================================================================================================================
+1. overall miss at alpha=0.05 (200 half splits): without tie-breaking 0.0503; with random tie-breaking 0.0496
+2. subgroup miss, bootstrap with no calibration/evaluation overlap (mean [95% CI]):
+   arrival     AMBULANCE                     0.018 [0.007, 0.032]
+   arrival     Other                         0.001 [0.000, 0.007]
+   arrival     WALK IN                       0.423 [0.296, 0.526]
+   age band    40-64                         0.047 [0.025, 0.068]
+   age band    65-79                         0.033 [0.014, 0.055]
+   age band    80+                           0.017 [0.004, 0.032]
+   age band    <40                           0.142 [0.098, 0.189]
+   sex         Female                        0.062 [0.041, 0.083]
+   sex         Male                          0.040 [0.023, 0.059]
+   specificity 1 word / empty                0.074 [0.025, 0.124]
+   specificity 2 words                       0.137 [0.072, 0.206]
+   specificity 3+ words, no named term       0.169 [0.107, 0.230]
+   specificity named emergency term          0.007 [0.002, 0.014]
+   GAP walk-in minus ambulance         +0.406 [0.285, 0.502]
+   GAP vague(2 words) minus named      +0.130 [0.067, 0.197]
+3a. Fisher p (median over 100 cross-fit splits) and family correction (9 contrasts): 9 survive Holm, 9 survive BH; largest Holm p = 0.042 (('age band', '65-79'))
+3b. adjusted odds ratios that a CRITICAL patient is released (reference: ambulance/other, age 40-64, male, named term):
+    OR = median over cross-fit splits; 95% CI = nested bootstrap (threshold re-fitted, no half overlap)
+    walk-in          OR  33.89   CI [20.53, 59.92]
+    age <40          OR   5.66   CI [3.46, 9.17]
+    age 65-79        OR   0.62   CI [0.39, 1.05]
+    age 80+          OR   0.48   CI [0.26, 0.92]
+    female           OR   2.23   CI [1.58, 3.25]
+    no named term    OR   7.54   CI [4.84, 12.85]
+
+========================================================================================================================
+Bio_ClinicalBERT
+========================================================================================================================
+1. overall miss at alpha=0.05 (200 half splits): without tie-breaking 0.0507; with random tie-breaking 0.0500
+2. subgroup miss, bootstrap with no calibration/evaluation overlap (mean [95% CI]):
+   arrival     AMBULANCE                     0.030 [0.016, 0.046]
+   arrival     Other                         0.008 [0.001, 0.018]
+   arrival     WALK IN                       0.321 [0.223, 0.433]
+   age band    40-64                         0.048 [0.025, 0.072]
+   age band    65-79                         0.033 [0.015, 0.057]
+   age band    80+                           0.023 [0.008, 0.038]
+   age band    <40                           0.134 [0.086, 0.191]
+   sex         Female                        0.067 [0.043, 0.092]
+   sex         Male                          0.037 [0.023, 0.055]
+   specificity 1 word / empty                0.054 [0.015, 0.106]
+   specificity 2 words                       0.128 [0.070, 0.191]
+   specificity 3+ words, no named term       0.169 [0.106, 0.227]
+   specificity named emergency term          0.012 [0.005, 0.020]
+   GAP walk-in minus ambulance         +0.291 [0.199, 0.399]
+   GAP vague(2 words) minus named      +0.116 [0.058, 0.178]
+3a. Fisher p (median over 100 cross-fit splits) and family correction (9 contrasts): 9 survive Holm, 9 survive BH; largest Holm p = 0.039 (('age band', '65-79'))
+3b. adjusted odds ratios that a CRITICAL patient is released (reference: ambulance/other, age 40-64, male, named term):
+    OR = median over cross-fit splits; 95% CI = nested bootstrap (threshold re-fitted, no half overlap)
+    walk-in          OR   9.62   CI [6.89, 14.00]
+    age <40          OR   3.40   CI [2.46, 5.11]
+    age 65-79        OR   0.64   CI [0.42, 0.99]
+    age 80+          OR   0.57   CI [0.33, 0.98]
+    female           OR   2.41   CI [1.76, 3.29]
+    no named term    OR   5.96   CI [4.02, 8.97]

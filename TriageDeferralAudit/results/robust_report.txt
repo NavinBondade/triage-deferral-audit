@@ -1,0 +1,85 @@
+==============================================================================================================
+A. SUBGROUP MISS RATES WITH BOOTSTRAP 95% INTERVALS (resample stays, half/half recent-label calibration)
+==============================================================================================================
+
+--- GBM ---
+arrival     AMBULANCE                            n_crit=2957   miss 0.018 [0.009, 0.028]
+arrival     Other                                n_crit=1399   miss 0.001 [0.000, 0.004]
+arrival     WALK IN                               n_crit=437   miss 0.424 [0.352, 0.501]
+age band    40-64                                n_crit=1617   miss 0.047 [0.031, 0.066]
+age band    65-79                                n_crit=1416   miss 0.032 [0.017, 0.049]
+age band    80+                                  n_crit=1072   miss 0.017 [0.007, 0.030]
+age band    <40                                   n_crit=688   miss 0.143 [0.107, 0.180]
+sex         Female                               n_crit=2123   miss 0.063 [0.048, 0.077]
+sex         Male                                 n_crit=2670   miss 0.040 [0.027, 0.055]
+specificity 1 word / empty                        n_crit=375   miss 0.076 [0.033, 0.118]
+specificity 2 words                               n_crit=487   miss 0.136 [0.091, 0.193]
+specificity 3+ words, no named term               n_crit=712   miss 0.170 [0.131, 0.216]
+specificity named emergency term                 n_crit=3219   miss 0.007 [0.003, 0.011]
+gap         walk-in minus ambulance                            miss 0.407 [0.338, 0.480]
+gap         symptom-only(2 words) minus named                  miss 0.129 [0.084, 0.186]
+
+--- Bio_ClinicalBERT ---
+arrival     AMBULANCE                            n_crit=2957   miss 0.029 [0.019, 0.041]
+arrival     Other                                n_crit=1399   miss 0.008 [0.003, 0.015]
+arrival     WALK IN                               n_crit=437   miss 0.321 [0.253, 0.390]
+age band    40-64                                n_crit=1617   miss 0.047 [0.030, 0.066]
+age band    65-79                                n_crit=1416   miss 0.033 [0.020, 0.048]
+age band    80+                                  n_crit=1072   miss 0.023 [0.010, 0.037]
+age band    <40                                   n_crit=688   miss 0.134 [0.099, 0.177]
+sex         Female                               n_crit=2123   miss 0.066 [0.048, 0.085]
+sex         Male                                 n_crit=2670   miss 0.036 [0.024, 0.051]
+specificity 1 word / empty                        n_crit=375   miss 0.057 [0.022, 0.104]
+specificity 2 words                               n_crit=487   miss 0.124 [0.078, 0.171]
+specificity 3+ words, no named term               n_crit=712   miss 0.168 [0.122, 0.212]
+specificity named emergency term                 n_crit=3219   miss 0.012 [0.006, 0.018]
+gap         walk-in minus ambulance                            miss 0.292 [0.228, 0.360]
+gap         symptom-only(2 words) minus named                  miss 0.113 [0.069, 0.159]
+
+==============================================================================================================
+B. INTERSECTION arrival x age band, and ADJUSTED odds ratios (critical patient released; threshold cross-fitted on the other half)
+==============================================================================================================
+
+--- GBM: miss rate by arrival x age (mean over 40 cross-fitted splits) ---
+arrival                  <40           40-64           65-79             80+
+WALK IN         0.809 (n=  93)    0.388 (n= 162)    0.262 (n= 131)    0.251 (n=  51)
+AMBULANCE       0.069 (n= 333)    0.013 (n= 957)    0.011 (n= 923)    0.007 (n= 744)
+Other           0.000 (n= 262)    0.002 (n= 498)    0.003 (n= 362)    0.000 (n= 277)
+adjusted odds ratios for a CRITICAL patient being released (n critical=4793, reference: ambulance/other, age 40-64, male, named term):
+   walk-in                    OR  33.67  95% CI [23.09, 56.09]
+   age <40                    OR   5.90  95% CI [3.93, 8.95]
+   age 65-79                  OR   0.63  95% CI [0.39, 0.99]
+   age 80+                    OR   0.46  95% CI [0.24, 0.81]
+   female                     OR   2.24  95% CI [1.67, 3.24]
+   no named emergency term    OR   6.50  95% CI [4.03, 10.59]
+
+--- Bio_ClinicalBERT: miss rate by arrival x age (mean over 40 cross-fitted splits) ---
+arrival                  <40           40-64           65-79             80+
+WALK IN         0.617 (n=  93)    0.273 (n= 162)    0.221 (n= 131)    0.196 (n=  51)
+AMBULANCE       0.094 (n= 333)    0.029 (n= 957)    0.017 (n= 923)    0.017 (n= 744)
+Other           0.014 (n= 262)    0.010 (n= 498)    0.003 (n= 362)    0.007 (n= 277)
+adjusted odds ratios for a CRITICAL patient being released (n critical=4793, reference: ambulance/other, age 40-64, male, named term):
+   walk-in                    OR   9.52  95% CI [6.82, 13.83]
+   age <40                    OR   3.47  95% CI [2.29, 5.48]
+   age 65-79                  OR   0.64  95% CI [0.44, 0.93]
+   age 80+                    OR   0.55  95% CI [0.32, 0.84]
+   female                     OR   2.54  95% CI [1.91, 3.36]
+   no named emergency term    OR   6.19  95% CI [4.44, 9.09]
+
+==============================================================================================================
+C. SENSITIVITY TO THE OUTCOME DEFINITION (scorers trained on the primary label; threshold recalibrated on each label)
+==============================================================================================================
+
+--- GBM ---
+outcome definition                   crit rate   AUROC static miss recent miss released walk-in miss ambul. miss 2-word miss named miss
+ICU<=12h or death<=12h                   0.078   0.929       0.053       0.050    0.681        0.437       0.023       0.145      0.010
+ICU<=24h or death<=24h (PRIMARY)         0.086   0.920       0.060       0.049    0.634        0.423       0.017       0.133      0.007
+ICU<=48h or death<=48h                   0.090   0.916       0.057       0.050    0.619        0.401       0.015       0.131      0.007
+any ICU or in-hospital death             0.099   0.908       0.053       0.050    0.597        0.368       0.013       0.114      0.006
+
+--- Bio_ClinicalBERT ---
+outcome definition                   crit rate   AUROC static miss recent miss released walk-in miss ambul. miss 2-word miss named miss
+ICU<=12h or death<=12h                   0.078   0.931       0.048       0.050    0.669        0.338       0.033       0.123      0.014
+ICU<=24h or death<=24h (PRIMARY)         0.086   0.923       0.050       0.050    0.629        0.317       0.029       0.126      0.012
+ICU<=48h or death<=48h                   0.090   0.919       0.049       0.050    0.614        0.302       0.028       0.124      0.011
+any ICU or in-hospital death             0.099   0.911       0.044       0.050    0.597        0.274       0.027       0.117      0.011

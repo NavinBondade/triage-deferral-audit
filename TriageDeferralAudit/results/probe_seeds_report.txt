@@ -1,0 +1,15 @@
+seeds available: ['clinicalbert', 'clinicalbert_p1', 'clinicalbert_p2']
+
+Counterfactual evidence flips (newest-stage vitals abnormal vs normal), mean +- sd over seeds
+  stage 1: bad>good 1.000+-0.000   dlogit(bad) +5.51+-0.15   dlogit(good) -0.73+-0.05
+  stage 2: bad>good 0.983+-0.025   dlogit(bad) +4.24+-0.03   dlogit(good) -0.25+-0.04
+  stage 3: bad>good 0.978+-0.020   dlogit(bad) +3.60+-0.23   dlogit(good) -0.31+-0.09
+
+Wording robustness (threshold from clean 2014-16, alpha .05), mean +- sd over seeds
+  variant                  AUROC            miss        released    mean|dlogit|
+  clean             0.924+-0.001    0.057+-0.004    0.651+-0.014    0.000+-0.000
+  upper             0.915+-0.002    0.063+-0.003    0.645+-0.010    0.808+-0.036
+  abbr_expand       0.923+-0.001    0.057+-0.004    0.652+-0.014    0.118+-0.017
+  abbr_contract     0.922+-0.002    0.057+-0.004    0.652+-0.012    0.083+-0.008
+  typo              0.918+-0.002    0.067+-0.005    0.670+-0.015    0.228+-0.006
+  reorder           0.924+-0.001    0.055+-0.005    0.647+-0.012    0.157+-0.009

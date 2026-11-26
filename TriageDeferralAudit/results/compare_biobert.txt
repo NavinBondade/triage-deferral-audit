@@ -1,0 +1,19 @@
+AUROC by stage (2017-19)         S0     S1     S2     S3
+GBM (structured)                0.894  0.913  0.919  0.933
+biobert (fine-tuned text)       0.904  0.920  0.927  0.939
+
+alpha=0.05: recent-label calibration (half/half, 300 splits) and static 2014-16 calibration
+scorer                         recent miss  released  static miss  released
+GBM (structured)                    0.0498     0.635       0.0601     0.667
+biobert (fine-tuned text)           0.0500     0.642       0.0557     0.661
+
+Subgroup miss rate with ONE global threshold (recent-label calibration); gap = max - min across groups
+--- arrival: WALK IN  AMBULANCE  Other
+  GBM (structured)               0.425   0.017   0.001   gap=0.424
+  biobert (fine-tuned text)      0.306   0.029   0.014   gap=0.293
+--- age_band: <40  40-64  65-79  80+
+  GBM (structured)               0.143   0.047   0.033   0.017   gap=0.126
+  biobert (fine-tuned text)      0.141   0.049   0.029   0.019   gap=0.122
+
+Stack: GBM + each text model (logistic stacker on a separate third; calibrate on 2nd third; evaluate on 3rd)
+  GBM alone released 0.633  |  GBM + biobert (fine-tuned text): miss 0.0484, released 0.654

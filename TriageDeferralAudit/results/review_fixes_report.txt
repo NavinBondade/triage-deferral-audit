@@ -1,0 +1,25 @@
+A. Welch tests, static-calibration miss over 3 seeds (per-seed values from seed_report.txt)
+  BioBERT vs GBM: t=-0.52 p=0.64 (n=3 per group, low power)
+  Bio_ClinicalBERT vs GBM: t=-2.35 p=0.12 (n=3 per group, low power)
+
+B. share with named term: with transfer/code 0.201; without 0.070
+
+GBM: miss by specificity under one global threshold, 100 half splits
+  ORIGINAL: 1 word / empty: 0.076 (n_crit 375); 2 words: 0.136 (n_crit 487); 3+ words, no named term: 0.167 (n_crit 712); named emergency term: 0.007 (n_crit 3219)
+  WITHOUT transfer/code: 1 word / empty: 0.065 (n_crit 439); 2 words: 0.072 (n_crit 945); 3+ words, no named term: 0.076 (n_crit 1625); named (no transfer/code): 0.009 (n_crit 1784)
+
+Bio_ClinicalBERT: miss by specificity under one global threshold, 100 half splits
+  ORIGINAL: 1 word / empty: 0.052 (n_crit 375); 2 words: 0.124 (n_crit 487); 3+ words, no named term: 0.165 (n_crit 712); named emergency term: 0.012 (n_crit 3219)
+  WITHOUT transfer/code: 1 word / empty: 0.044 (n_crit 439); 2 words: 0.066 (n_crit 945); 3+ words, no named term: 0.089 (n_crit 1625); named (no transfer/code): 0.004 (n_crit 1784)
+
+C. Gaps on attributes OUTSIDE the partition (tau=1). Partition: specificity (original, and without transfer/code); outside gaps: walk-in minus ambulance, age<40 minus 80+, female minus male
+
+GBM
+  global threshold                walk-in - ambulance +0.408  age<40 - 80+ +0.126  female - male +0.023  released 0.634
+  specificity (original)          walk-in - ambulance +0.189  age<40 - 80+ +0.133  female - male +0.025  released 0.498
+  specificity w/o transfer/code   walk-in - ambulance +0.322  age<40 - 80+ +0.110  female - male +0.024  released 0.572
+
+Bio_ClinicalBERT
+  global threshold                walk-in - ambulance +0.289  age<40 - 80+ +0.111  female - male +0.030  released 0.628
+  specificity (original)          walk-in - ambulance +0.120  age<40 - 80+ +0.110  female - male +0.017  released 0.498
+  specificity w/o transfer/code   walk-in - ambulance +0.233  age<40 - 80+ +0.125  female - male +0.021  released 0.572

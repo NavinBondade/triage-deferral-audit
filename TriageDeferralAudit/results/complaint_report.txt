@@ -1,0 +1,83 @@
+==============================================================================================================
+1. AUROC AT S0 (2017-19), mean +- sd over training seeds where available
+==============================================================================================================
+demographics only (no text)                    n=1   AUROC 0.8437       
+bag-of-words LR                                n=1   AUROC 0.8735       
+char n-gram LR                                 n=1   AUROC 0.8780       
+BioBERT, complaint text only                   n=3   AUROC 0.8766+-0.0012
+Bio_ClinicalBERT, complaint text only          n=3   AUROC 0.8776+-0.0010
+structured GBM at S0 (demographics + words)    n=3   AUROC 0.8936+-0.0005
+
+==============================================================================================================
+2. SAFETY AT S0 ONLY (alpha=0.05; recent-label calibration, 150 half/half splits): miss on critical, share of non-critical released
+==============================================================================================================
+demographics only (no text)                    miss 0.0521          released 0.4930       
+bag-of-words LR                                miss 0.0505          released 0.4653       
+char n-gram LR                                 miss 0.0501          released 0.4887       
+BioBERT, complaint text only                   miss 0.0501+-0.0006   released 0.4721+-0.0102
+Bio_ClinicalBERT, complaint text only          miss 0.0500+-0.0004   released 0.4532+-0.0167
+structured GBM at S0 (demographics + words)    miss 0.0497+-0.0001   released 0.5766+-0.0030
+
+==============================================================================================================
+3. GRADED SPECIFICITY OF THE COMPLAINT (2017-19)
+==============================================================================================================
+named emergency term       share of visits 0.201   critical rate 0.288
+3+ words, no named term    share of visits 0.406   critical rate 0.031
+2 words                    share of visits 0.238   critical rate 0.037
+1 word / empty             share of visits 0.155   critical rate 0.043
+
+miss rate per group under ONE global threshold (alpha=0.05, recent-label, 100 splits), then within-group AUROC
+model                                           named emergency t  3+ words, no name            2 words     1 word / empty
+demographics only (no text)                                 0.012              0.141              0.137              0.115   (miss)
+                                                            0.703              0.806              0.818              0.806   (within-group AUROC)
+bag-of-words LR                                             0.006              0.224              0.104              0.028   (miss)
+                                                            0.795              0.798              0.777              0.807   (within-group AUROC)
+char n-gram LR                                              0.002              0.179              0.106              0.143   (miss)
+                                                            0.801              0.807              0.782              0.813   (within-group AUROC)
+BioBERT, complaint text only                                0.004              0.175              0.121              0.112   (miss)
+                                                            0.804              0.799              0.768              0.819   (within-group AUROC)
+Bio_ClinicalBERT, complaint text only                       0.005              0.166              0.138              0.102   (miss)
+                                                            0.808              0.802              0.755              0.819   (within-group AUROC)
+structured GBM at S0 (demographics + words)                 0.009              0.184              0.115              0.050   (miss)
+                                                            0.795              0.857              0.852              0.859   (within-group AUROC)
+
+==============================================================================================================
+4. ROBUSTNESS TO MEANING-PRESERVING WORDING EDITS (threshold calibrated on CLEAN 2014-16 critical cases, alpha=0.05)
+==============================================================================================================
+model                                                 variant   AUROC    miss  released  mean|dlogit|
+demographics only (no text)                             clean   0.841   0.046     0.459         0.000
+                                                        upper   0.841   0.046     0.459         0.000
+                                                  abbr_expand   0.841   0.046     0.459         0.000
+                                                abbr_contract   0.841   0.046     0.459         0.000
+                                                         typo   0.841   0.046     0.459         0.000
+                                                      reorder   0.841   0.046     0.459         0.000
+bag-of-words LR                                         clean   0.873   0.054     0.459         0.000
+                                                        upper   0.873   0.054     0.459         0.000
+                                                  abbr_expand   0.870   0.066     0.507         0.154
+                                                abbr_contract   0.873   0.053     0.454         0.027
+                                                         typo   0.856   0.055     0.421         0.260
+                                                      reorder   0.873   0.054     0.459         0.000
+char n-gram LR                                          clean   0.879   0.047     0.469         0.000
+                                                        upper   0.879   0.047     0.469         0.000
+                                                  abbr_expand   0.874   0.045     0.448         0.168
+                                                abbr_contract   0.877   0.045     0.456         0.039
+                                                         typo   0.871   0.051     0.442         0.182
+                                                      reorder   0.878   0.046     0.462         0.093
+BioBERT, complaint text only                            clean   0.879   0.046     0.452         0.000
+                                                        upper   0.876   0.032     0.384         0.455
+                                                  abbr_expand   0.873   0.055     0.476         0.232
+                                                abbr_contract   0.874   0.047     0.455         0.086
+                                                         typo   0.872   0.042     0.415         0.160
+                                                      reorder   0.879   0.045     0.449         0.057
+Bio_ClinicalBERT, complaint text only                   clean   0.881   0.049     0.447         0.000
+                                                        upper   0.876   0.031     0.378         0.496
+                                                  abbr_expand   0.878   0.050     0.444         0.153
+                                                abbr_contract   0.877   0.050     0.451         0.068
+                                                         typo   0.868   0.060     0.447         0.187
+                                                      reorder   0.880   0.049     0.447         0.076
+structured GBM at S0 (demographics + words)             clean   0.894   0.057     0.594         0.000
+                                                        upper   0.894   0.057     0.594         0.000
+                                                  abbr_expand   0.893   0.060     0.601         0.047
+                                                abbr_contract   0.893   0.053     0.574         0.068
+                                                         typo   0.888   0.054     0.570         0.176
+                                                      reorder   0.894   0.057     0.594         0.000
